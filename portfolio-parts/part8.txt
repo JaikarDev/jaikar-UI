@@ -33,6 +33,12 @@ hGjUKvHBMZXAmO14WAJONkG+hepvUQW+YJE5aJuY/5LnOoTT6+5ZEfhdGb2+1gAuKowLKWlwPdevvK+3
 
     <p class="live-line rv"><span><span class="dot"></span>Live on Google Play</span> 100k+ players <span>· designed &amp; shipped at Vault Productions</span></p>
 
+    <div class="pdop rv">
+      <div><h4>Problem</h4><p>A hidden-object game on phones has to stay readable on small screens for players of all ages, without interface clutter hiding the scene they are searching.</p></div>
+      <div><h4>Decision</h4><p>As UI/UX Designer at Vault Productions, I designed the full screen system in Unity and Figma, with large friendly targets and clear state feedback across timed mode, pause, settings and the shop.</p></div>
+      <div><h4>Outcome</h4><p>Live on Google Play, with 100k+ players.</p></div>
+    </div>
+
     <div class="btn-row rv">
       <a class="btn" href="https://jaikarpothula.com/Assets/pdfs/Find_the_Hidden_Octopus_UIUX_Case_Study.pdf" target="_blank" rel="noopener">Octopus Case Study <span class="arr">↗</span></a>
     </div>

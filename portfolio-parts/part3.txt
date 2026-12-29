@@ -45,7 +45,7 @@ AAAMAkqEE9oKv8xiK7Q/GQAAAAwAABgQhEARgjBwAAAAYAZ5jakJ/AAAM2dF4buLgCCwAAAMAABlQIRA
         </svg>
       </h2>
       <p class="story-lead">Jaikar UI is the interface world of Jaikar Pothula — game and product UI designed and built in Unreal Engine 5, Unity, and Figma, from diegetic journals to live-service reward systems.</p>
-      <p class="story-sub">Every screen here is his original work — shipped and shown across Steam, Google Play, and GDC 2026, reaching 100k+ players. Rookie of the Year at The Rookies 2025, he owns UI end to end: system design, architecture, and in-engine implementation.</p>
+      <p class="story-sub">Every screen here is his original work, shown across Steam, Google Play, and GDC 2026, reaching 100k+ players. The Dark Arrival is in production, and its Steam page is live as Coming Soon. Rookie of the Year at The Rookies 2025, he owns UI end to end: system design, architecture, and in-engine implementation.</p>
       <a class="enter-cue" href="#cover">Enter the portfolio <span aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -61,6 +61,7 @@ AAAMAkqEE9oKv8xiK7Q/GQAAAAwAABgQhEARgjBwAAAAYAZ5jakJ/AAAM2dF4buLgCCwAAAMAABlQIRA
     <p class="cover-role">Technical&nbsp;UI&nbsp;Designer</p>
     <h1 class="cover-title">Portfolio</h1>
     <p class="cover-badge"><span class="pulse-dot" aria-hidden="true"></span>Available for full-time roles</p>
+    <p class="cover-role">Technical UI Designer | Game UI and Product UI/UX | UE5 UMG, Unity, Figma | GDC 2026 Presenter | Open to roles across the USA</p>
   </div>
   <div class="cover-actions">
     <a class="cta-btn solid" href="#dark-arrival">View Work ↓</a>
@@ -166,8 +167,8 @@ AAAMAkqEE9oKv8xiK7Q/GQAAAAwAABgQhEARgjBwAAAAYAZ5jakJ/AAAM2dF4buLgCCwAAAMAABlQIRA
         </div>
         <div>
           <h3 class="mini-head">Experience</h3>
-          <p class="exp-item"><b>Vault Productions</b><span>Product &amp; Technical UI Lead — The Dark Arrival, Suite 13, Find the Octopus</span></p>
-          <p class="exp-item"><b>Jaikar Studio</b><span>Senior UI/UX Designer — Smart Guardian AI, Coffee Bean, product UI</span></p>
+          <p class="exp-item"><b>Vault Productions</b><span>Product and Technical UI Lead, Aug 2024 - Present. Projects: The Dark Arrival, Suite 13, Find the Octopus</span></p>
+          <p class="exp-item"><b>Personal Projects</b><span>UI/UX Designer. Projects: Smart Guardian, Coffee Bean, Fieldnotes</span></p>
         </div>
       </div>
     </div>
@@ -223,7 +224,7 @@ AAAMAkqEE9oKv8xiK7Q/GQAAAAwAABgQhEARgjBwAAAAYAZ5jakJ/AAAM2dF4buLgCCwAAAMAABlQIRA
     </div>
     <div class="why-grid">
       <article class="why-card rv">
-        <h4>UI that ships in-engine</h4>
+        <h4>UI built in-engine for the playable build</h4>
         <p>One modular UMG component system runs The Dark Arrival's menus, HUD and Investigator Journal — and made design iteration 25% faster. Not mockups: widgets, Blueprints and states in the running build.</p>
         <a href="#dark-arrival">See The Dark Arrival →</a>
       </article>

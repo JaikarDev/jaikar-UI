@@ -9,7 +9,7 @@ M1kICjVzv5BWH6LtB1yegCY9oi5JWTYHjDUSDl258uKxiCxHa9FcdQq30ZgWWktovfE38KvgfKMN2qBX
 
     <div class="sec-label rv">
       <h3>Posters</h3>
-      <p>Frames from the shipped UI language — menu, document, world.</p>
+      <p>Frames from the UI language built for the playable build: menu, document, world.</p>
     </div>
     <div class="posters rv">
       <figure>

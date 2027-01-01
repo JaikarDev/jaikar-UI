@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Midnight Sparks • Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090929;color:#ffefd0;font:16px system-ui;overflow:hidden;user-select:none}
+canvas,main{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+header,footer{position:fixed;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;font:bold 11px system-ui;letter-spacing:.18em}
+header{top:4%}footer{bottom:3%;color:#d6cbee;font-size:10px;pointer-events:none}
+button{cursor:pointer;color:inherit;font:inherit;background:#191636aa;border:1px solid #ffe3a855;border-radius:40px;padding:12px 18px;letter-spacing:.1em}
+button:hover{filter:brightness(1.2)}main{display:grid;place-items:center;text-align:center;pointer-events:none}section{transform:translateY(-4vh);text-shadow:0 2px 12px #110832}
+h1{font:normal min(5.2vw,4vh) Georgia;letter-spacing:.24em;margin:0;padding-left:.24em}
+strong{display:block;font: bold min(36vw,31vh)/1 Georgia;letter-spacing:-.055em;padding-right:.055em;background:linear-gradient(#fff9da 19%,#ffcd65 55%,#ffebae 73%,#db8833);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 20px #ffb83a40)}
+p{line-height:1.55;color:#f6efff;font-size:clamp(14px,2vh,19px);margin:2vh auto 3vh}
+#start{pointer-events:auto;background:linear-gradient(#ffedac,#ffc351);color:#281636;font:bold 15px system-ui;padding:17px 32px;box-shadow:0 0 32px #ffae4344,0 4px #ad652c}
+#hud{position:fixed;top:13%;width:100%;text-align:center;font-weight:bold;font-variant-numeric:tabular-nums;pointer-events:none}
+#hud span{display:inline-block;min-width:85px}progress{display:block;margin:10px auto;width:min(68vw,380px);height:7px;accent-color:#ffce69}
+[hidden]{display:none!important}
+</style>
+<canvas id="sky" aria-label="Tap rising stars to launch fireworks"></canvas>
+<header>✦ MIDNIGHT SPARKS<button id="sound">Sound off</button></header>
+<div id="hud" hidden><span id="score"></span> ✦ <span id="time"></span><progress max="27" value="0"></progress></div>
+<main><section><h1>HAPPY NEW YEAR</h1><strong>2027</strong><p>Tap 27 rising stars in 30 seconds<br>to light up the midnight sky.</p><button id="start">Play now &nbsp; ▶</button></section></main>
+<footer><span>Jaikar Pothula</span><span id="best"></span></footer>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),bg=document.createElement('canvas'),b=bg.getContext('2d'),R=Math.random,pi=Math.PI*2,colors=['#ffc75b','#ff7eb7','#79faff','#c99aff']
+let w,h,stars=[],sparks=[],playing=false,left,score,spawn,auto=0,last=performance.now(),best=0,audio,on=false
+try{best=+localStorage.midnight27||0}catch{}
+function record(){ $('#best').textContent='BEST  '+best }
+record()
+function resize(){
+ w=innerWidth;h=innerHeight
+ let d=Math.min(devicePixelRatio,2)
+ c.width=bg.width=w*d;c.height=bg.height=h*d
+ for(let ctx of [g,b])ctx.scale(d,d)
+ let grad=b.createLinearGradient(0,0,0,h)
+ for(let [y,col] of [[0,'#060922'],[.51,'#281553'],[.84,'#b35184'],[.87,'#34204e'],[1,'#080923']])grad.addColorStop(y,col)
+ b.fillStyle=grad;b.fillRect(0,0,w,h)
+ for(let i=0;i<w*h/1300;i++){
+ let x=R()*w,y=R()*h*.82,r=R()**5*1.7+.4
+ b.fillStyle='rgba(255,236,194,'+(.2+R()*.8)+')';b.fillRect(x-r,y,r*2,.9);b.fillRect(x,y-r,.9,r*2)}
+ for(let j=0;j<3;j++){
+ for(let x=-5;x<w;){
+ let width=12+R()*36,y=h*(.84-R()*.135+j*.026),col=['#492651','#24183f','#0a0b26'][j]
+ b.fillStyle=col;b.fillRect(x,y,width,h*.87-y)
+ if(R()<.3){b.fillRect(x+width*.25,y-9,width*.5,10);b.fillRect(x+width*.5,y-28,1,29)}
+ for(let a=x+4;a<x+width-3;a+=6)for(let k=y+5;k<h*.865;k+=8)if(R()<.35){b.fillStyle=R()<.6?'#ffbd79aa':'#cdacff77';b.fillRect(a,k,2,3)}
+ x+=width+R()*3}}
+ for(let i=0;i<w*2;i++){let t=R();b.fillStyle=R()<.5?'#ffc77244':'#b882ff55';b.globalAlpha=1-t;b.fillRect(R()*w,h*(.87+.13*t),R()*16,1)}
+ b.globalAlpha=1
+ stars.forEach(s=>s.x=Math.min(w-30,s.x))
+}
+window.onresize=resize;resize()
+$('#sound').onclick=()=>{audio??=new AudioContext();audio.resume();on=!on;$('#sound').textContent=on?'Sound on':'Sound off';tone(780)}
+function tone(f){if(!on)return;let o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.6,t+.13);v.gain.value=.07;v.gain.exponentialRampToValueAtTime(.0001,t+.29);o.connect(v).connect(audio.destination);o.start();o.stop(t+.3)}
+function burst(x,y,color,size){
+ for(let i=0;i<90;i++){let a=i*2.4,v=size*(.3+R()*.7);sparks.push({x,y,u:Math.cos(a)*v,v:Math.sin(a)*v,color,life:.8+R()*.65})}}
+function star(s,t){
+ let {x,y,color}=s
+ g.save();g.translate(x,y)
+ let glow=g.createRadialGradient(0,0,0,0,0,39);glow.addColorStop(0,color);glow.addColorStop(1,color+'00');g.fillStyle=glow;g.fillRect(-39,-39,78,78)
+ g.strokeStyle=color;g.beginPath();g.arc(0,0,25,0,pi);g.stroke()
+ g.rotate(Math.sin(t*.004+x)*.22);g.beginPath()
+ for(let i=0;i<10;i++){let r=i%2?9:20;g.lineTo(Math.sin(i*pi/10)*r,-Math.cos(i*pi/10)*r)}
+ g.fillStyle='#fff7ce';g.fill();g.restore()
+}
+function update(){$('#score').textContent=score+' stars';$('#time').textContent=Math.ceil(left)+' s';$('progress').value=score}
+$('#start').onclick=()=>{
+ playing=true;left=30;score=spawn=0;stars=[];sparks=[];update();$('main').hidden=true;$('#hud').hidden=false;tone(440)}
+c.onpointerdown=e=>{
+ let x=e.clientX,y=e.clientY
+ if(!playing)return burst(x,y,colors[Math.floor(R()*4)],150)
+ let s=stars.find(s=>Math.hypot(x-s.x,y-s.y)<38)
+ if(s){stars.splice(stars.indexOf(s),1);score++;tone(520+score%8*65);burst(s.x,s.y,s.color,110);update()}}
+function frame(t){
+ let dt=Math.min(.1,(t-last)/1000);last=t
+ g.drawImage(bg,0,0,w,h)
+ if(playing){
+ left=Math.max(0,left-dt);spawn-=dt
+ if(spawn<=0){spawn=.51-score*.003;let x;for(let i=0;i<10;i++){x=34+R()*(w-68);if(stars.every(s=>Math.abs(s.x-x)>65||s.y<h*.79))break}
+ stars.push({x,y:h*.9,v:h*(.14+R()*.055),color:colors[Math.floor(R()*4)]})}
+ stars=stars.filter(s=>(s.y-=dt*s.v)>h*.21)
+ stars.forEach(s=>star(s,t));update()
+ if(!left){playing=false;best=Math.max(best,score);try{localStorage.midnight27=best}catch{}record()
+ $('main').hidden=false;$('#hud').hidden=true;$('p').innerHTML=(score>=27?'You lit up the sky!':'Time’s up!')+'<br>'+score+' stars collected · Goal 27';$('#start').textContent='Play again ↻';auto=0;tone(900)}
+ }else if((auto-=dt)<=0){auto=.45+R()*.55;burst(w*(R()<.5?.14:.86),h*(.14+R()*.45),colors[Math.floor(R()*4)],Math.min(w*.22,h*.28))}
+ g.globalCompositeOperation='lighter'
+ sparks=sparks.filter(p=>(p.life-=dt)>0)
+ for(let p of sparks){g.globalAlpha=Math.min(1,p.life)*(.6+R()*.4);g.strokeStyle=p.color;g.lineWidth=1.7;g.beginPath();g.moveTo(p.x,p.y);p.x+=p.u*dt;p.y+=p.v*dt;p.v+=65*dt;g.lineTo(p.x+p.u*.045,p.y+p.v*.045);g.stroke()}
+ g.globalAlpha=1;g.globalCompositeOperation='source-over';requestAnimationFrame(frame)}
+burst(w*.15,h*.29,colors[0],w*.14);burst(w*.85,h*.32,colors[1],w*.14);requestAnimationFrame(frame)
+</script></html>
